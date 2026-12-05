@@ -5,10 +5,12 @@
 <title>Version 1</title>
 <style>
   html, body { margin: 0; background: #fff; color: #111; font-family: system-ui, sans-serif; }
-  .wrap { display: flex; flex-wrap: wrap; gap: 40px; padding: 24px; align-items: flex-start; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 40px; padding: 24px; align-items: flex-start; justify-content: center; }
   figure { margin: 0; }
   figcaption { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
   img { display: block; max-width: none; height: auto; }
-</style></head><body><div class="wrap"><figure><figcaption>Version 1</figcaption><img src="v1.png" width="742" height="926" alt="Version 1"></figure>
+  /* Test 2 single screens: shrink to fit the window (width and height), never enlarge. */
+  .fit img { width: auto; height: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 90px); }
+</style></head><body><div class="wrap fit"><figure><figcaption>Version 1</figcaption><img src="v1.png" width="742" height="926" alt="Version 1"></figure>
 </div></body></html>
 
