@@ -5,10 +5,30 @@
 <title>Version 1</title>
 <style>
   html, body { margin: 0; background: #fff; color: #111; font-family: system-ui, sans-serif; }
-  .wrap { display: flex; flex-wrap: wrap; gap: 40px; padding: 24px; align-items: flex-start; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 40px; padding: 24px; align-items: flex-start; justify-content: center; }
   figure { margin: 0; }
   figcaption { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
   img { display: block; max-width: none; height: auto; }
-</style></head><body><div class="wrap"><figure><figcaption>Version 1</figcaption><img src="v1.png" width="1030" height="911" alt="Version 1"></figure>
-</div></body></html>
-
+  /* Test 2 single screens: shrink to fit the window (width and height), never enlarge. */
+  .fit img { width: auto; height: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 110px); cursor: zoom-in; }
+  .hint { text-align: center; font-size: 15px; margin: 12px 0 0; color: #444; }
+  #zoom { display: none; position: fixed; inset: 0; background: #fff; overflow: auto; cursor: zoom-out; z-index: 10; }
+  #zoom.on { display: block; }
+  #zoom .inner { display: flex; flex-direction: column; align-items: center; padding: 16px 24px 24px; }
+  #zoom img { display: block; max-width: none; max-height: none; cursor: zoom-out; }
+  #zoom p { font-size: 15px; color: #444; margin: 0 0 8px; }
+</style></head><body><p class="hint">Click the screen to see it at actual size. Click again to go back.</p><div class="wrap fit"><figure><figcaption>Version 1</figcaption><img src="v1.png" width="1030" height="911" alt="Version 1"></figure>
+</div>
+<div id="zoom" role="dialog" aria-label="Actual size"><div class="inner"><p>Actual size. Click anywhere to go back.</p><img id="zi" alt=""></div></div>
+<script>
+  var z = document.getElementById('zoom'), zi = document.getElementById('zi');
+  document.querySelectorAll('.fit img').forEach(function (im) {
+    im.addEventListener('click', function () {
+      zi.src = im.getAttribute('src'); zi.width = im.getAttribute('width'); zi.height = im.getAttribute('height');
+      zi.alt = im.alt; z.scrollTop = 0; z.classList.add('on');
+    });
+  });
+  z.addEventListener('click', function () { z.classList.remove('on'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
+</script>
+</body></html>
