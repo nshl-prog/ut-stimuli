@@ -10,14 +10,14 @@
   figcaption { font-size: 18px; font-weight: 600; margin: 0 0 8px; }
   img { display: block; max-width: none; height: auto; }
   /* Test 2 single screens: shrink to fit the window (width and height), never enlarge. */
-  .fit img { width: auto; height: auto; max-width: calc(100vw - 48px); max-height: calc(100vh - 170px); cursor: zoom-in; }
+  .fit img { width: auto; height: auto; max-width: calc(100vw - 48px - 400px); max-height: calc(100vh - 80px); cursor: zoom-in; }
   .hint { text-align: left; font-size: 15px; margin: 12px 24px 0; color: #444; }
   #zoom { display: none; position: fixed; inset: 0; background: #fff; overflow: auto; cursor: zoom-out; z-index: 10; }
   #zoom.on { display: block; }
   #zoom .inner { display: flex; flex-direction: column; align-items: flex-start; padding: 16px 24px 24px; }
   #zoom img { display: block; max-width: none; max-height: none; cursor: zoom-out; }
   #zoom p { font-size: 15px; color: #444; margin: 0 0 8px; }
-</style></head><body><p class="hint">Click the screen to see it at actual size. Click again to go back.</p><div class="wrap fit"><figure><figcaption>Version 2</figcaption><img src="v2.png" width="1030" height="911" alt="Version 2"></figure>
+</style></head><body><div class="wrap fit"><figure><figcaption>Version 2</figcaption><img src="v2.png" width="1030" height="911" alt="Version 2"></figure>
 </div>
 <div id="zoom" role="dialog" aria-label="Actual size"><div class="inner"><p>Actual size. Click anywhere to go back.</p><img id="zi" alt=""></div></div>
 <script>
@@ -31,5 +31,5 @@
   z.addEventListener('click', function () { z.classList.remove('on'); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') z.classList.remove('on'); });
 </script>
-<div id="utHelp" style="position:fixed;left:16px;bottom:16px;max-width:min(560px,45vw);z-index:20;background:#f2f2f2;border:1px solid #bbb;border-radius:8px;padding:10px 14px;font:16px/1.4 Arial,sans-serif;color:#222;">Can&#39;t see the questions or the Next button? Click the small UserTesting box at the bottom right of your screen, then click its &#8599; arrows to open it.</div>
+<style>#utHelp{position:fixed;right:16px;top:16px;width:360px;z-index:5;background:#f2f2f2;border:1px solid #bbb;border-radius:8px;padding:10px 14px;font:16px/1.4 Arial,sans-serif;color:#222}#utHelp p{margin:0}#utHelp p+p{margin-top:8px}#zoom.on~#utHelp{display:none}</style><div id="utHelp"><p>Click the screen to see it at actual size. Click again to go back.</p><p>Can&#39;t see the questions or the Next button? Click the small UserTesting box at the bottom right of your screen, then click its &#8599; arrows to open it.</p></div>
 </body></html>
